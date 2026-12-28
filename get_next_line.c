@@ -6,15 +6,13 @@
 /*   By: novella <novella@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 19:00:58 by novella           #+#    #+#             */
-/*   Updated: 2026/12/28 23:29:26 by novella          ###   ########.fr       */
+/*   Updated: 2026/12/28 23:37:34 by novella          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <unistd.h>
 #include "get_next_line.h"
-#include <fcntl.h>
-#include <stdio.h>
 
 int	pos_char(char *str, char searched)
 {
@@ -82,6 +80,8 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!buffer)
+		return (make_it_free(&stash, &buffer));
 	while (bytes_reads > 0 && (!stash || !ft_strchr(stash, '\n')))
 	{
 		bytes_reads = read(fd, buffer, BUFFER_SIZE);
@@ -97,7 +97,9 @@ char	*get_next_line(int fd)
 	free(buffer);
 	return (process_line(&stash));
 }
-
+/*
+#include <fcntl.h>
+#include <stdio.h>
 int	main(void)
 {
 	int		fd;
@@ -114,3 +116,4 @@ int	main(void)
 	close(fd);
 	return (0);
 }
+*/
