@@ -6,7 +6,7 @@
 /*   By: novella <novella@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 19:00:58 by novella           #+#    #+#             */
-/*   Updated: 2026/12/28 19:01:57 by novella          ###   ########.fr       */
+/*   Updated: 2026/12/28 22:32:48 by novella          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ char	*liberate_stash(char *stash, int len)
 		return (NULL);
 	}
 	new_stash = malloc(sizeof(char) * new_len + 1);
-	if (!stash)
+	if (!new_stash)
 	{
 		free(stash);
 		return (NULL);
@@ -76,27 +76,23 @@ char	*get_next_line(int fd)
 {
 	static char	*stash;
 	char		buffer[BUFFER_SIZE + 1];
-	int			bytes_reads;
+	long long	bytes_reads;
 
 	bytes_reads = 1;
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
 	while (bytes_reads > 0 && (!stash || !ft_strchr(stash, '\n')))
 	{
 		bytes_reads = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_reads < 0)
-		{
-			make_it_free(stash);
-			return (NULL);
-		}
+			return (make_it_free(&stash));
 		buffer[bytes_reads] = '\0';
 		stash = ft_strjoin(stash, buffer);
 		if (!stash)
 			return (NULL);
 	}
 	if (!stash || !*stash)
-	{
-		make_it_free(stash);
-		return (NULL);
-	}
+		return (make_it_free(&stash));
 	return (process_line(&stash));
 }
 
@@ -105,9 +101,7 @@ int	main(void)
 	int		fd;
 	char	*line;
 
-	fd = open("bible.txt", O_RDONLY);
-	if (fd < 0)
-		return (1);
+	fd = open("test_folder/bible.txt", O_RDONLY);
 	line = get_next_line(fd);
 	while (line)
 	{

@@ -6,7 +6,7 @@
 /*   By: novella <novella@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 19:01:07 by novella           #+#    #+#             */
-/*   Updated: 2026/12/28 19:01:08 by novella          ###   ########.fr       */
+/*   Updated: 2026/12/28 22:30:37 by novella          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include <stddef.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 32
+#  define BUFFER_SIZE 1
 # endif
 
 char	*ft_strjoin(char *s1, char *s2);
@@ -27,6 +27,6 @@ size_t	ft_strlen(char *str);
 char	*get_next_line(int fd);
 char	*liberate_stash(char *stash, int len);
 int		pos_char(char *str, char searched);
-void	make_it_free(void *ptr);
+char	*make_it_free(char **ptr);
 
 #endif
