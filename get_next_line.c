@@ -6,7 +6,7 @@
 /*   By: novella <novella@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 19:00:58 by novella           #+#    #+#             */
-/*   Updated: 2026/12/28 22:32:48 by novella          ###   ########.fr       */
+/*   Updated: 2026/12/28 23:29:26 by novella          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,24 +75,26 @@ char	*process_line(char **stash)
 char	*get_next_line(int fd)
 {
 	static char	*stash;
-	char		buffer[BUFFER_SIZE + 1];
-	long long	bytes_reads;
+	char		*buffer;
+	ssize_t		bytes_reads;
 
 	bytes_reads = 1;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
+	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	while (bytes_reads > 0 && (!stash || !ft_strchr(stash, '\n')))
 	{
 		bytes_reads = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_reads < 0)
-			return (make_it_free(&stash));
+			return (make_it_free(&stash, &buffer));
 		buffer[bytes_reads] = '\0';
 		stash = ft_strjoin(stash, buffer);
 		if (!stash)
-			return (NULL);
+			return (make_it_free(&stash, &buffer));
 	}
 	if (!stash || !*stash)
-		return (make_it_free(&stash));
+		return (make_it_free(&stash, &buffer));
+	free(buffer);
 	return (process_line(&stash));
 }
 

@@ -6,7 +6,7 @@
 /*   By: novella <novella@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 19:01:07 by novella           #+#    #+#             */
-/*   Updated: 2026/12/28 22:30:37 by novella          ###   ########.fr       */
+/*   Updated: 2026/12/28 23:28:24 by novella          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ size_t	ft_strlen(char *str);
 char	*get_next_line(int fd);
 char	*liberate_stash(char *stash, int len);
 int		pos_char(char *str, char searched);
-char	*make_it_free(char **ptr);
+char	*make_it_free(char **ptr1, char **ptr2);
+
 
 #endif

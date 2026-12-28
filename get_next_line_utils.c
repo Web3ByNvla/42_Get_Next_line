@@ -6,7 +6,7 @@
 /*   By: novella <novella@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 20:20:40 by novella           #+#    #+#             */
-/*   Updated: 2026/12/28 22:30:27 by novella          ###   ########.fr       */
+/*   Updated: 2026/12/28 23:28:04 by novella          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,12 +76,17 @@ char	*ft_strjoin(char *s1, char *s2)
 	return (res);
 }
 
-char	*make_it_free(char **ptr)
+char	*make_it_free(char **ptr1, char **ptr2)
 {
-	if (ptr && *ptr)
+	if (ptr1 && *ptr1)
 	{
-		free(*ptr);
-		*ptr = NULL;
+		free(*ptr1);
+		*ptr1 = NULL;
+	}
+	if (ptr2 && *ptr2)
+	{
+		free(*ptr2);
+		*ptr2 = NULL;
 	}
 	return (NULL);
 }
