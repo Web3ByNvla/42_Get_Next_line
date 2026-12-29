@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: novella <novella@student.42.fr>            +#+  +:+       +#+        */
+/*   By: gunovell <gunovell@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/27 20:20:40 by novella           #+#    #+#             */
-/*   Updated: 2026/12/28 23:28:04 by novella          ###   ########.fr       */
+/*   Created: 2026/12/29 09:35:02 by gunovell          #+#    #+#             */
+/*   Updated: 2026/12/29 09:35:03 by gunovell         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "get_next_line.h"
 #include <stdlib.h>
