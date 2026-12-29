@@ -6,7 +6,7 @@
 /*   By: gunovell <gunovell@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 09:35:24 by gunovell          #+#    #+#             */
-/*   Updated: 2026/12/29 09:35:28 by gunovell         ###   ########lyon.fr   */
+/*   Updated: 2026/12/29 11:01:24 by gunovell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ char	*process_line(char **stash)
 		len = pos + 1;
 	line = malloc(len + 1);
 	if (!line)
-		return (NULL);
+		return (make_it_free(stash, NULL));
 	ft_memcpy(line, *stash, len);
 	line[len] = '\0';
 	*stash = liberate_stash(*stash, len);
@@ -97,23 +97,3 @@ char	*get_next_line(int fd)
 	free(buffer);
 	return (process_line(&stash));
 }
-/*
-#include <fcntl.h>
-#include <stdio.h>
-int	main(void)
-{
-	int		fd;
-	char	*line;
-
-	fd = open("test_folder/bible.txt", O_RDONLY);
-	line = get_next_line(fd);
-	while (line)
-	{
-		printf("%s", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	close(fd);
-	return (0);
-}
-*/

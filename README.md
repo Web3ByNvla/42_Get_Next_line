@@ -25,11 +25,10 @@ The goal of the project is to practice file descriptors, `read`, dynamic memory 
 | `get_next_line.c` | Main function and line extraction |
 | `get_next_line_utils.c` | String and memory helpers |
 | `get_next_line.h` | Prototypes and default `BUFFER_SIZE` |
-| `test_folder/` | Large text file used for testing |
 
 ### Usage example
 
-Create a `main.c` at the root of the repository:
+Create a `main.c` at the root of the repository, and a text file named `test.txt` next to it:
 
 ```c
 #include <fcntl.h>
@@ -43,7 +42,7 @@ int	main(void)
 	int		fd;
 	char	*line;
 
-	fd = open("test_folder/bible.txt", O_RDONLY);
+	fd = open("test.txt", O_RDONLY);
 	if (fd < 0)
 		return (1);
 	line = get_next_line(fd);
@@ -71,7 +70,7 @@ To check that the output matches the input file:
 
 ```bash
 ./gnl > output.txt
-cmp test_folder/bible.txt output.txt && echo OK
+cmp test.txt output.txt && echo OK
 ```
 
 ## Algorithm
