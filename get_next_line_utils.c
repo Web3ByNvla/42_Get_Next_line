@@ -6,10 +6,9 @@
 /*   By: gunovell <gunovell@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 09:35:02 by gunovell          #+#    #+#             */
-/*   Updated: 2026/12/29 09:35:03 by gunovell         ###   ########lyon.fr   */
+/*   Updated: 2026/12/29 10:45:06 by gunovell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "get_next_line.h"
 #include <stdlib.h>
