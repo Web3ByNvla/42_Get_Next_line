@@ -6,7 +6,7 @@
 /*   By: gunovell <gunovell@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 09:35:24 by gunovell          #+#    #+#             */
-/*   Updated: 2026/12/29 11:01:24 by gunovell         ###   ########.fr       */
+/*   Updated: 2026/12/29 11:06:03 by gunovell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ char	*get_next_line(int fd)
 	bytes_reads = 1;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	buffer = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buffer)
 		return (make_it_free(&stash, &buffer));
 	while (bytes_reads > 0 && (!stash || !ft_strchr(stash, '\n')))
